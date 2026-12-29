@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLUMPAK · Distruct for many K’s</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:100%;background:#f9f9f7;color:#212529;font:20px/1.5 Helvetica,Arial,sans-serif}
+nav{display:flex;flex-wrap:wrap;background:#f8f9fa;padding:8px 5%}
+nav a{padding:8px;color:#777;text-decoration:none}
+nav a:hover,nav a[aria-current]{background:#9cb57b;color:black}
+header{text-align:center;font-size:16px;color:black;padding:14px 8px}
+h1,h2,h3{font-weight:500;line-height:1.2;color:#212529;margin:6px 0 12px}
+h1{font-size:clamp(28px,4.3vw,50px)}h2{font-size:32px}h3{font-size:28px}
+main{background:#e3cfac;padding:clamp(16px,4.5vw,50px);border-radius:6px}
+aside{font-size:18px;padding-top:16px;border-top:1px solid #afa184;margin-top:22px;overflow-wrap:anywhere}
+p{margin:0 0 14px}section{margin-top:26px;border-top:1px solid #afa184;padding-top:18px}
+figure{margin:20px 0}a,summary{color:#0645ab;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+details{margin:5px 0 18px}details p,small,footer{color:#413d36;font-size:16px}small{display:block;margin:4px 0}
+fieldset{padding:0;border:0;margin:0;min-width:0}legend,b{font-weight:650}legend{padding:0;margin-bottom:8px}
+.group{border-block:1px solid #bcae93;padding:16px 0;margin:18px 0}
+.choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 0}
+.choice label{display:flex;align-items:center;gap:9px;min-width:165px;font-weight:600;cursor:pointer}
+input[type=radio]{width:18px;height:18px;accent-color:#436536;margin:0}
+input[type=file]{display:block;font:inherit;font-size:16px;width:100%;padding:5px;border:1px solid #a99473;border-radius:6px;margin-top:9px;color:#212529;background:#fff}
+input::file-selector-button,button{font:inherit;font-weight:600;border:0;border-radius:5px;background:#faf8f2;color:#212529;padding:9px 15px;cursor:pointer}
+input::file-selector-button{margin-right:12px}button[type=submit]{background:#34522a;color:white}
+button:hover,input::file-selector-button:hover{filter:brightness(.95)}button:disabled{opacity:.6}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+#status{overflow-wrap:anywhere;font-weight:600}#status:empty{margin:0}#status.bad{color:#a12525}
+[hidden]{display:none!important}.scroll{overflow:auto;margin-top:20px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:16px}td,th{padding:8px;text-align:left;border-bottom:1px solid #bcae93}th{background:#eff5f7}
+figure{margin-top:25px}figcaption{font-weight:600}img{display:block;width:100%;height:auto}footer{margin-top:22px;text-align:center}
+#toggleOptions{margin-top:20px}#toggleOptions:before{content:"＋ ";color:#34522a}#toggleOptions[aria-expanded=true]:before{content:"− "}
+#advanced{background:#f5ecdb;border:1px solid #bcab8e;padding:18px;margin-top:12px;border-radius:7px}
+#advanced h3{margin:0 0 16px;font-size:18px}#advanced fieldset{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #bcae93}
+.methods{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}.methods label{display:flex;align-items:center;gap:7px;cursor:pointer}
+#repeatBox{margin-top:12px}input[type=number]{width:108px;padding:6px 8px;border:1px solid #93aeb3;border-radius:5px;font:inherit;color:inherit}#cost{color:#8b4712}#activeOptions{color:#34522a}
+
+button[type=submit]{background:#9cb57b;color:#101b09;border:1px solid #708b50}
+#results{background:white;padding:16px}
+.help{font:bold 15px/1 Helvetica,Arial,sans-serif;border:1px solid #776b55;background:white;color:black;border-radius:50%;width:24px;height:24px;padding:0;vertical-align:middle;cursor:help}
+.help:hover,.help:focus{background:#34482a;color:white}
+[role=tooltip]{position:fixed;z-index:10;background:#222;color:white;font:16px/1.4 Helvetica,Arial,sans-serif;width:min(330px,94vw);padding:10px 14px;border-radius:5px;box-shadow:0 3px 10px #0003;max-height:48vh;overflow:auto}
+@media(max-width:760px){body,aside{font-size:17px}nav{font-size:16px;padding:4px}nav a{padding:6px 8px}#advanced{padding:12px}.choice{gap:6px}input[type=file]{font-size:14px}}
+
+nav{background:#b1c27c;padding:0 clamp(8px,4.5vw,50px)}
+nav a{padding:6px 8px}
+nav a[aria-current]{color:#555}
+header{background:#9cb57b;padding:18px 0 12px}
+header>div{width:100%;padding:0 10px}
+h1{font-variant:small-caps;font-size:clamp(30px,4.45vw,50px);margin:0;line-height:1.2}
+main{border-radius:0 0 6px 6px}
+input[type=file]{background:transparent;border:none;padding:0;color:inherit}
+input[type=file]::file-selector-button{background:#fff;border:1px solid #999;color:#212529;font-weight:400}
+.info summary{width:fit-content}
+.info:not([open]) summary span:last-child,.info[open] summary span:first-child{display:none}
+.info p{color:inherit;font:inherit;margin-top:12px}
+@media(max-width:960px){header>div{width:100%}nav{padding:0 4px}}
+#job{overflow-wrap:anywhere}
+#job h2{font-size:clamp(22px,3vw,30px)}
+#job h3{font-size:24px}
+#state{font-style:italic;color:#305326}
+#state.bad{color:#92231c}
+#job details{margin:22px 0}
+#log{max-height:16em;overflow:auto;background:#fffaf1;padding:16px;white-space:pre-wrap;font:15px/1.55 monospace}
+#plots figure{padding:15px;background:white;border-radius:4px}
+#plots img{max-width:1100px;margin:12px 0}
+#plots a{font-size:16px}
+#job figcaption{font-size:18px}
+#job #results{background:transparent;padding:18px 0}
+#outputs{margin-bottom:24px}
+#outputs a{display:block;width:fit-content}
+</style>
+</head>
+<body>
+<nav aria-label="Clumpak"><a href="index.html">Main Pipeline</a>
+<a href="#mainPipe" aria-current="page">Distruct for many K’s</a>
+<a href="https://clumpak.evolseq.net/clumpak/compareDifferentPrograms.html" target="_blank" rel="noopener">Compare</a>
+<a href="https://clumpak.evolseq.net/clumpak/bestK.html" target="_blank" rel="noopener">Best K</a>
+<a href="https://clumpak.evolseq.net/clumpak/download.html" target="_blank" rel="noopener">Download</a>
+<a href="https://clumpak.evolseq.net/clumpak/help.html" target="_blank" rel="noopener">Help</a>
+<a href="https://clumpak.evolseq.net/clumpak/contact.html" target="_blank" rel="noopener">Contact &amp; Citing</a>
+<a href="https://clumpak.evolseq.net/clumpak/issues.html" target="_blank" rel="noopener">Issues</a></nav>
+<header><div>Prof. Itay Mayrose Lab - Plant Evolution, bioinformatics, &amp; comparative genomics
+<h1>Clumpak - <u>Clu</u>ster <u>M</u>arkov <u>P</u>ackager <u>A</u>cross <i><u>K</u></i></h1></div></header>
+<main id="mainPipe">
+
+<div id="entry"><h2>Distruct for many K’s</h2>
+<p>This feature of CLUMPAK enables the user to upload single results for each K value, and have CLUMPAK find the best alignment of the results across the range of K values. This alignment enables the production of a figure with the entire range of K values nicely organized for comparison or publication.</p>
+<details class="info"><summary><span>Show more</span><span>Show less</span></summary>
+<p>Choose one STRUCTURE report or one ADMIXTURE Q matrix per K. Keep individuals in the same order across all files. Zip the runs together. To compare replicate runs at the same K, use the <a href="index.html">Main Pipeline</a>.</p>
+<p>For STRUCTURE, an optional labels file sets population names and display order. For ADMIXTURE, supply one population code per individual in matrix row order, or leave the populations file empty to display one group.</p></details>
+<section><h3>Run Distruct for many K’s</h3>
+<form id="run" name="structureServerForm">
+<fieldset id="inputs">
+<label for="data"><b>Upload ZIP file containing STRUCTURE or ADMIXTURE runs</b></label> <button type="button" class="help" aria-label="Help for Upload ZIP file containing STRUCTURE or ADMIXTURE runs" aria-describedby="tip0">?</button><span role="tooltip" id="tip0" hidden>This zip should contain a single run for each K value</span>
+<input type="file" name="structureZipFile" id="data" accept=".zip" required>
+<small>Include exactly one run per K. Up to 5,000 individuals and 102.4 MB across all uploads.</small>
+<div class="group"><fieldset>
+<legend>Format of the uploaded result files</legend>
+<div class="choice"><label><input type="radio" name="inputtype" value="structure" checked>STRUCTURE</label> <button type="button" class="help" aria-label="Help for STRUCTURE" aria-describedby="tipStructure">?</button><span role="tooltip" id="tipStructure" hidden>choose this option if your results were generated using STRUCTURE</span>
+<a href="examples/Structure_distuct_4_many_Ks_input.zip" download>Example ZIP</a></div>
+<div class="choice"><label><input type="radio" name="inputtype" value="admixture">ADMIXTURE</label> <button type="button" class="help" aria-label="Help for ADMIXTURE" aria-describedby="tipAdmixture">?</button><span role="tooltip" id="tipAdmixture" hidden>choose this option if your results were generated using a STRUCTURE-like program other than STRUCTURE, and are uploaded as simple Q-matrices. </span>
+<a href="examples/many-K-Q.zip" download>Example ZIP</a></div>
+
+</fieldset></div>
+<div id="labelsBox">
+<label for="labels"><b>Upload labels file for DISTRUCT</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload labels file for DISTRUCT (optional)" aria-describedby="tip2">?</button><span role="tooltip" id="tip2" hidden>Please see the manual for details of the label file format</span> · <a href="examples/many-k/toy_data_labels.txt" download>Example labels</a>
+
+<input type="file" name="distructLabelsFile" id="labels">
+</div>
+<div id="popBox" hidden>
+<label for="pop"><b>Upload populations file</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload populations file (optional)" aria-describedby="tip3">?</button><span role="tooltip" id="tip3" hidden>This file contains the population codes for the data provided in simple Q-matrix format. The number and order of individuals should match the data. Please see the manual for further details. </span> · <a href="examples/many-K-populations.txt" download>Example populations</a>
+
+<input type="file" id="pop" name="populations_file">
+</div>
+<button type="button" id="toggleOptions" aria-expanded="false" aria-controls="advanced">Advanced Options</button>
+<div id="advanced" hidden>
+<h3 style="margin-top:24px">Graphical options</h3>
+<label for="draw"><b>Upload a DISTRUCT drawparams file</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload a DISTRUCT drawparams file (optional)" aria-describedby="tip8">?</button><span role="tooltip" id="tip8" hidden>This file is identical to the drawparams file used by DISTRUCT. Please see the manual for details</span> · <a href="examples/many-k/drawparams.txt" download>Example drawparams</a>
+<small>Use the example for vertical population labels. CLUMPAK sets the input files, dimensions and individual width automatically and turns off top labels.</small>
+<input type="file" id="draw" name="drawparamsFile">
+<button id="clearDraw" type="button" hidden>Remove drawparams</button>
+<div style="margin-top:18px">
+<label for="colors"><b>Upload a DISTRUCT colors file</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload a DISTRUCT colors file (optional)" aria-describedby="tip9">?</button><span role="tooltip" id="tip9" hidden>This file specifies the colors to be used by DISTRUCT. Please see the manual for details</span> · <a href="examples/many-k/colors_file.txt" download>Example colors</a>
+<small>Use one cluster ID and color per line, such as <code>1 blue</code> or <code>2 color58</code>. Include every ID from 1 through the largest K. For grayscale, use shades from 0 to 1.</small>
+<input type="file" id="colors" name="colorsFile">
+<button id="clearColors" type="button" hidden>Remove colors</button>
+</div>
+</div>
+<small id="colorName"></small><small id="drawName"></small><small id="activeOptions"></small>
+</fieldset>
+<div class="actions"><button type="submit" id="submitFormBtn">Run Distruct for many K’s</button><button type="reset" id="reset">Reset</button></div>
+<small>Analysis runs in your browser. Your files stay on this device.</small>
+<p id="formError" role="alert"></p><a href="#results" id="resume" hidden>View results and log</a>
+</form>
+</section>
+</div>
+<div id="job" hidden>
+<h2 tabindex="-1" id="jobType">Job type: CLUMPAK - Distruct for many K’s</h2>
+<h3>Job status: <span id="state" role="status"></span></h3>
+<p role="status" id="status"></p>
+<button type="button" id="cancel" hidden>Cancel analysis</button>
+<div id="content">
+<details id="historyLog" open><summary>Log Data</summary><pre id="log" role="log" tabindex="0"></pre></details>
+<section id="results" hidden>
+<h3>Output files:</h3>
+<div id="outputs"><a id="archive" download="distruct-many-K.zip">Download results ZIP</a>
+<a id="pdfLink" download="figures.pdf" hidden>Download figures PDF</a></div>
+<h3>Output Images:</h3>
+<div id="plots"></div>
+</section>
+</div>
+<a href="#mainPipe">Back to Distruct for many K’s</a>
+</div>
+<aside>For support, email <a href="mailto:evolseq@tauex.tau.ac.il?subject=CLUMPAK%20support">evolseq@tauex.tau.ac.il</a> or check <a href="https://clumpak.evolseq.net/clumpak/issues.html" target="_blank" rel="noopener">Known Issues</a>.</aside>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),form=el('run');
+let worker;
+  const urls=[];
+  function objectURL(blob){
+    const url=URL.createObjectURL(blob);
+    urls.push(url);
+    return url;
+  }
+  function previews(data){
+    for(const {title,svg,error} of data.figures){
+      const fig=document.createElement('figure'),cap=document.createElement('figcaption');
+      cap.textContent=title;
+      fig.append(cap);
+      if(error){
+        const note=document.createElement('p');
+        note.textContent='Plot unavailable. '+error;
+        fig.append(note);
+      }else{
+        const img=new Image(),download=document.createElement('a');
+        img.alt=title;
+        img.src=objectURL(new Blob([svg],{type:'image/svg+xml'}));
+        download.href=img.src;
+        download.download=title.split(' ')[0]+'.svg';
+        download.textContent='Download SVG ↓';
+        fig.append(img,download);
+      }
+      el('plots').append(fig);
+    }
+    if(data.pdf){
+      el('pdfLink').href=objectURL(data.pdf);
+      el('pdfLink').hidden=false;
+    }
+  }
+function clearResults(){
+  for(const url of urls.splice(0))URL.revokeObjectURL(url);
+  el('results').hidden=el('pdfLink').hidden=true;
+  el('resume').hidden=true;
+  el('formError').textContent='';
+  el('log').textContent='';
+  el('plots').replaceChildren();
+  el('status').textContent='';
+  el('status').className='';
+}
+function expand(open){
+  el('advanced').hidden=!open;
+  el('toggleOptions').setAttribute('aria-expanded',String(open));
+}
+el('toggleOptions').onclick=()=>expand(el('advanced').hidden);
+el('clearDraw').onclick=()=>{el('draw').value='';sync()};
+el('clearColors').onclick=()=>{el('colors').value='';sync()};
+function sync(){
+  const selected=el('colors').files[0];
+  el('clearColors').hidden=!selected;
+  el('colorName').textContent=selected?'Colors · '+selected.name:'';
+  el('drawName').textContent=el('draw').files.length?'DISTRUCT · '+el('draw').files[0].name:'';
+  el('clearDraw').hidden=!el('draw').files.length;
+
+  const q=form.elements.inputtype.value==='admixture';
+  el('labelsBox').hidden=el('labels').disabled=q;
+  el('popBox').hidden=el('pop').disabled=!q;
+  clearResults();
+}
+function route(){
+  const show=location.hash==='#results'&&!el('resume').hidden;
+  el('job').hidden=!show;
+  el('entry').hidden=show;
+  document.title='CLUMPAK · '+(show?'Results':'Distruct for many K’s');
+  if(show)el('jobType').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+function logLine(message){
+  const log=el('log');
+  const follow=log.scrollTop+log.clientHeight>=log.scrollHeight-10;
+  log.append(new Date().toLocaleTimeString()+'  '+message+'\n');
+  if(follow)log.scrollTop=log.scrollHeight;
+}
+function startJob(){
+  el('resume').hidden=false;
+  el('state').textContent='Running';
+  el('state').className='';
+  el('content').prepend(el('historyLog'));
+  el('historyLog').open=true;
+  location.hash='#results';
+  route();
+  logLine('Starting analysis…');
+}
+function busy(value){
+  el('toggleOptions').disabled=value;
+  el('inputs').disabled=el('submitFormBtn').hidden=el('reset').hidden=value;
+  el('cancel').hidden=!value;
+}
+function finish(message,error=false){
+  const cancelled=message==='Analysis cancelled.';
+  el('state').textContent=error?'Failed':cancelled?'Cancelled':'Finished';
+  el('state').className=error?'bad':'';
+  logLine(message);
+  el('content').append(el('historyLog'));
+  el('historyLog').open=error;
+  if(error)el('formError').textContent=message;
+  worker?.terminate();
+  worker=null;
+  busy(false);
+  el('status').textContent=message;
+  el('status').className=error?'bad':'';
+}
+form.onchange=sync;
+form.onreset=()=>queueMicrotask(()=>{expand(false);sync()});
+el('cancel').onclick=()=>finish('Analysis cancelled.');
+form.onsubmit=e=>{
+  e.preventDefault();
+  if(worker)return;
+  const format=form.elements.inputtype.value;
+  const request={colors:el('colors').files[0],draw:el("draw").files[0],format,structure:el('data').files[0]};
+  if(format==='structure')request.labels=el('labels').files[0];
+  else request.popFile=el('pop').files[0];
+  clearResults();
+  const total=['structure','popFile','labels','colors','draw'].reduce((sum,key)=>sum+(request[key]?.size||0),0);
+  startJob();
+  if(total>102400000)return finish('Combined uploads exceed 102,400,000 bytes.',true);
+  busy(true);
+  el('status').textContent='Starting analysis…';
+  try{
+    worker=new Worker('many-k-worker.js');
+    worker.onerror=e=>finish(e.message||'Could not load the pipeline. Check the site files and open the page over HTTPS.',true);
+    worker.onmessage=({data})=>{
+      if(data.error)return finish(data.error,true);
+      if(data.progress){logLine(data.progress);el('status').textContent=data.progress;return}
+      el('archive').href=objectURL(data.blob);
+      try{previews(data)}catch(err){return finish(err.message,true)}
+      el('results').hidden=false;
+      finish((data.warning?data.warning+" ":"")+(data.figures?.some(f=>f.error)?'Analysis complete. Some plots are unavailable. See details below.':'Analysis complete. Your results are ready below.'));
+    };
+    worker.postMessage(request);
+  }catch(error){finish(error.message,true)}
+};
+sync();
+route();
+</script>
+<script>
+(()=>{
+ let active, timer;
+ function close(){clearTimeout(timer);if(active)active.nextElementSibling.hidden=true;active=null}
+ function show(b){
+   close();active=b;
+   const t=b.nextElementSibling,r=b.getBoundingClientRect();
+   t.hidden=false;
+   t.style.left=Math.max(6,Math.min(innerWidth-t.offsetWidth-12,r.left-t.offsetWidth/2+12))+'px';
+   t.style.top=(r.bottom+t.offsetHeight+6<innerHeight?r.bottom+4:Math.max(4,r.top-t.offsetHeight-4))+'px';
+ }
+ for(const b of document.querySelectorAll('.help')){
+   const t=b.nextElementSibling;
+   b.onmouseenter=b.onfocus=b.onclick=()=>show(b);
+   b.onblur=close;
+   b.onmouseleave=t.onmouseleave=()=>{if(active===b)timer=setTimeout(close,200)};
+   t.onmouseenter=()=>clearTimeout(timer);
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('pointerdown',e=>{if(active&&e.target!==active&&e.target!==active.nextElementSibling)close()});
+ window.addEventListener('scroll',close);
+ window.addEventListener('resize',close);
+})();
+</script>
+</body>
+</html>
