@@ -59,7 +59,7 @@ function columnOrder(rows,k,labels,ref){
   return result;
 }
 
-async function processModes(root,zip,k,runs,modes,previous,audit,report,custom){
+async function processModes(root,zip,k,runs,modes,previous,audit,report,custom,metadata){
   let major,minor=0;
   report.push('K='+k);
   for(const [, ,kind,fraction,mean,ids] of modes){
@@ -80,8 +80,9 @@ async function processModes(root,zip,k,runs,modes,previous,audit,report,custom){
     folder.file('labelsBelowFigure',entries.map(([id,name])=>id+' '+name+'\n').join(''));
     const ln=texts.map(s=>s.match(/Estimated Ln Prob of Data\s*=\s*([-+.\deE]+)/)?.[1]);
     const avg=ln.every(Boolean)?(ln.reduce((sum,x)=>sum+Number(x),0)/ln.length).toFixed(3):'NA';
+    metadata.push({k:Number(k),name,fraction,similarity:Number(mean).toFixed(3),lnProb:avg==='NA'?'N/A':avg});
     report.push(fraction+'\t\t\t\tLnProb mean: '+avg+'\t\t\t\tMean similarity score: '+Number(mean).toFixed(3));
-    if(k!==1)dir.file('clumpp.paramfile',parameters());
+    if(k!==1)dir.file('clumpp.paramfile',parameters(effectiveRepeats(k,selected[0].count,selected.length)));
     await align(dir,k,selected[0].count,selected.length);
     const path='ClumppIndFile.output';
     const rows=(await dir.file(path).async('string')).trim().split(/\r?\n/).map(line=>{

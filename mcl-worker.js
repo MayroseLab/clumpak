@@ -48,19 +48,19 @@ async function processMatrix(text,label,folder){
   const rows=lines.map(r=>r.map(Number));
   const tsv=lines.map(r=>r.join('\t')+'\n').join('');
   const matrix=await run('mcxarray',['-co','0','-data','input','-write-data','output'],tsv);
-  const table=await run('mcx',['query','-imx','input','-vary-threshold','0.5/1.0/50','-o','output'],matrix);
-  const cut=cutoff(table,rows.length);
+  const table=settings.threshold!==null?null:await run('mcx',['query','-imx','input','-vary-threshold','0.5/1.0/50','-o','output'],matrix);
+  const cut=settings.threshold??cutoff(table,rows.length);
   const args=['input','-I','2'];
   if(cut!==-1) args.push('-tf','gq('+cut+'), add(-'+cut+')');
   const output=await run('mcl',[...args,'-o','output'],matrix);
   const groups=clusters(output,rows);
   folder.file('clumppPairMatrixChoped',tsv);
-  folder.file('mcxtable',table);
+  if(table!==null)folder.file('mcxtable',table);
   folder.file('MCL.out',output);
   folder.file('MCL.clusters',groups.map(g=>g.ids.join(' ')+'\t\t'+g.mean+'\n').join(''));
   groups.sort((a,b)=>b.ids.length-a.ids.length || b.mean-a.mean);
   return groups.map((g,i)=>[label,cut===-1?'None':cut,
-    i===0?'Major':g.ids.length>=Math.floor(rows.length*0.1)?'Minor':'Filtered',
+    i===0?'Major':g.ids.length>=Math.floor(rows.length*settings.fraction)?'Minor':'Filtered',
     g.ids.length+'/'+rows.length,g.mean,[...g.ids].sort((a,b)=>a-b).join(' ')]);
 }
 async function analyze(file){
@@ -88,7 +88,7 @@ async function analyze(file){
   return {summary,blob:await zip.generateAsync({type:'blob',compression:'DEFLATE'})};
 }
 self.onmessage=async e=>{
-  try{self.postMessage(await (e.data.structure ? pipeline(e.data.structure,e.data.labels,e.data.format,e.data.popFile) : analyze(e.data)))}
+  try{self.postMessage(await (e.data.structure ? pipeline(e.data.structure,e.data.labels,e.data.format,e.data.popFile,e.data.options,e.data.draw,e.data.colors) : analyze(e.data)))}
   catch(error){self.postMessage({error:error.message||String(error)})}
 };
 
@@ -112,7 +112,7 @@ async function align(dir,k,c,r){
   mod.FS.writeFile(name,input);
   mod.FS.writeFile(param,await dir.file(param).async('string'));
   const rc=mod.callMain([param,'-i',name,'-o',name+'.output','-j',name+'.misc',
-    '-c',String(c),'-m','3','-k',String(k),'-r',String(r)]);
+    '-c',String(c),'-m',String(settings.method),'-k',String(k),'-r',String(r)]);
   if(rc || !mod.FS.analyzePath(name+'.misc').exists)
     throw Error('CLUMPP failed for K='+k+'. '+messages.join(' '));
   for(const path of [name+'.output',name+'.misc','arabid.perm_datafile']){
@@ -124,19 +124,38 @@ async function align(dir,k,c,r){
   return lines.slice(start+2,start+2+r).join('\n')+'\n';
 }
 
-async function pipeline(file,labelFile,format,popFile){
+async function pipeline(file,labelFile,format,popFile,options,draw,colors){
+  self.postMessage({progress:'Validating input files and computational settings…'});
+  validateUploads(file,labelFile,popFile,draw,colors);
+  configure(options);
+  if(draw && draw.size>1048576)throw Error('Choose a plain text drawparams file under 1 MB.');
+  const graphic=draw?readDraw(await checkedText(draw)):null;
+  if(!['structure','admixture'].includes(format))throw Error('Select STRUCTURE or ADMIXTURE.');
 
   self.postMessage({progress:format==='admixture'?'Reading Q matrices…':'Reading STRUCTURE runs…'});
   const {zip,summary:inputs,groups,names}=await prepare(file,true,format,popFile);
-  const custom=names?parseLabels(names):format!=='admixture' && labelFile?parseLabels(await labelFile.text()):null;
+  const custom=names?parseLabels(names):format!=='admixture' && labelFile?parseLabels(await checkedText(labelFile)):null;
+  if(colors && colors.size>1048576)throw Error('Choose a colors text file under 1 MB.');
+  const {palette,warning:colorWarning}=colors?readColors(await checkedText(colors),Math.max(...groups.keys()),graphic):{};
+  if(colors)zip.file('colors-upload.txt',await colors.arrayBuffer());
+  if(palette)zip.file('colors_file.txt.Sorted',palette);
+  if(colorWarning)zip.file('colors-warning.txt',colorWarning);
+  const reduced=inputs.filter(([k,c,r])=>effectiveRepeats(k,c,r)!==settings.repeats);
+  const warning=[colorWarning,reduced.length?'LargeKGreedy repeats reduced to 2,000 by the server workload rule for '+reduced.map(([k])=>'K='+k).join(', ')+'.':''].filter(Boolean).join(' ');
+  if(reduced.length){
+    zip.file('workload-warning.txt',warning);
+    settings.effectiveRepeatsByK=Object.fromEntries(inputs.map(([k,c,r])=>[k,effectiveRepeats(k,c,r)]));
+  }
+  if(draw)zip.file('drawparams-upload.txt',await draw.arrayBuffer());
+  zip.file('computational-settings.json',JSON.stringify(settings,null,2));
   if(custom){
-    for(const [k,runs] of groups){
-      const ids=new Set(runs[0].table.trim().split('\n').map(row=>row.split(/\s+/)[3]));
-      orderedLabels(ids,custom,k);
+    for(const [k,runs] of groups)for(const run of runs){
+      const ids=new Set(run.table.trim().split('\n').map(row=>row.split(/\s+/)[3]));
+      try{orderedLabels(ids,custom,k)}catch(e){throw Error(run.name+' — '+e.message)}
     }
     zip.file('population-labels.txt',custom.map(([id,name])=>id+' '+name+'\n').join(''));
   }
-  let previous; const audit=[]; const report=[];
+  let previous; const audit=[]; const report=[],metadata=[];
   const summary=[];
   for(const [k,c,r] of inputs){
     const offset=summary.length;
@@ -151,13 +170,14 @@ async function pipeline(file,labelFile,format,popFile){
       self.postMessage({progress:'Clustering '+label+'…'});
       summary.push(...await processMatrix(matrix,label,root.folder('MCL.files')));
     }
-    previous=await processModes(root,zip,k,groups.get(k),summary.slice(offset),previous,audit,report,custom);
+    previous=await processModes(root,zip,k,groups.get(k),summary.slice(offset),previous,audit,report,custom,metadata);
   }
   zip.file('summary.tsv',['Group\tCutoff\tMode\tRuns\tMean similarity\tRun indices',...summary.map(r=>r.join('\t'))].join('\n')+'\n');
   zip.file("alignment.tsv",["K\tMode\tReference\tMethod\tColumn order (1-based)",...audit].join("\n")+"\n");
   zip.file("detectedModesSummery.log",report.join("\n")+"\n");
-  const figures=await drawFigures(zip,audit,summary);
+  const figures=await drawFigures(zip,audit,summary,graphic,palette);
   self.postMessage({progress:'Creating results ZIP…'});
   const pdf=zip.file('figures.pdf')?new Blob([await zip.file('figures.pdf').async('uint8array')],{type:'application/pdf'}):null;
-  return {summary,figures,pdf,blob:await zip.generateAsync({type:'blob',compression:'DEFLATE'})};
+  figures.forEach((figure,i)=>Object.assign(figure,metadata[i]));
+  return {summary,figures,pdf,warning,blob:await zip.generateAsync({type:'blob',compression:'DEFLATE'})};
 }

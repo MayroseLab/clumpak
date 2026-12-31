@@ -227,7 +227,7 @@ form.onsubmit=e=>{
   const request={format:form.elements.inputtype.value,file:el('data').files[0]};
   sync();startJob();busy(true);
   try{
-    worker=new Worker('best-k-worker.js');
+    worker=new Worker('best-k-worker.js?rev=19');
     worker.onerror=e=>finish(e.message||'Could not load the pipeline. Check the site files and open the page over HTTPS.',true);
     worker.onmessage=({data})=>{
       if(data.error)return finish(data.error,true);

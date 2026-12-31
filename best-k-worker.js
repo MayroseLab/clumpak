@@ -1,5 +1,5 @@
 'use strict';
-importScripts('zip.js','pipeline-v13.1.js');
+importScripts('zip.js','pipeline.js');
 function estimate(groups,min){
   const keys=[...groups.keys()].sort((a,b)=>a-b);
   if(keys.length<min)throw Error('Include at least '+min+' consecutive K values.');

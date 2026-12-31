@@ -1,5 +1,5 @@
 'use strict';
-importScripts('zip.js','pipeline-v13.1.js','modes-v14.js','figures-v12.js','wasm/distruct.js');
+importScripts('zip.js','pipeline.js','modes.js','figures.js','wasm/distruct.js');
 self.onmessage=async ({data})=>{
   try{self.postMessage(await many(data))}
   catch(e){self.postMessage({error:e.message||String(e)})}

@@ -353,7 +353,7 @@ form.onsubmit=e=>{
   busy(true);
   el('status').textContent='Starting analysis…';
   try{
-    worker=new Worker('mcl-worker-v14.js');
+    worker=new Worker('mcl-worker.js?rev=19');
     worker.onerror=e=>finish(e.message||'Could not load the pipeline. Check the site files and open the page over HTTPS.',true);
     worker.onmessage=({data})=>{
       if(data.error)return finish(data.error,true);

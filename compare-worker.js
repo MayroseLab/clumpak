@@ -1,5 +1,5 @@
 'use strict';
-importScripts('mcl-worker-v14.js');
+importScripts('mcl-worker.js');
 self.onmessage=async ({data})=>{
   try{ self.postMessage(await comparePrograms(data)) }
   catch(e){ self.postMessage({error:e.message||String(e)}) }
