@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLUMPAK · Contact &amp; Citing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:100%;background:#f9f9f7;color:#212529;font:20px/1.5 Helvetica,Arial,sans-serif}
+nav{display:flex;flex-wrap:wrap;background:#f8f9fa;padding:8px 5%}
+nav a{padding:8px;color:#777;text-decoration:none}
+nav a:hover,nav a[aria-current]{background:#9cb57b;color:black}
+header{text-align:center;font-size:16px;color:black;padding:14px 8px}
+h1,h2,h3{font-weight:500;line-height:1.2;color:#212529;margin:6px 0 12px}
+h1{font-size:clamp(28px,4.3vw,50px)}h2{font-size:32px}h3{font-size:28px}
+main{background:#e3cfac;padding:clamp(16px,4.5vw,50px);border-radius:6px}
+aside{font-size:18px;padding-top:16px;border-top:1px solid #afa184;margin-top:22px;overflow-wrap:anywhere}
+p{margin:0 0 14px}section{margin-top:26px;border-top:1px solid #afa184;padding-top:18px}
+figure{margin:20px 0}a,summary{color:#0645ab;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+details{margin:5px 0 18px}details p,small,footer{color:#413d36;font-size:16px}small{display:block;margin:4px 0}
+fieldset{padding:0;border:0;margin:0;min-width:0}legend,b{font-weight:650}legend{padding:0;margin-bottom:8px}
+.group{border-block:1px solid #bcae93;padding:16px 0;margin:18px 0}
+.choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 0}
+.choice label{display:flex;align-items:center;gap:9px;min-width:165px;font-weight:600;cursor:pointer}
+input[type=radio]{width:18px;height:18px;accent-color:#436536;margin:0}
+input[type=file]{display:block;font:inherit;font-size:16px;width:100%;padding:5px;border:1px solid #a99473;border-radius:6px;margin-top:9px;color:#212529;background:#fff}
+input::file-selector-button,button{font:inherit;font-weight:600;border:0;border-radius:5px;background:#faf8f2;color:#212529;padding:9px 15px;cursor:pointer}
+input::file-selector-button{margin-right:12px}button[type=submit]{background:#34522a;color:white}
+button:hover,input::file-selector-button:hover{filter:brightness(.95)}button:disabled{opacity:.6}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+#status{overflow-wrap:anywhere;font-weight:600}#status:empty{margin:0}#status.bad{color:#a12525}
+[hidden]{display:none!important}.scroll{overflow:auto;margin-top:20px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:16px}td,th{padding:8px;text-align:left;border-bottom:1px solid #bcae93}th{background:#eff5f7}
+figure{margin-top:25px}figcaption{font-weight:600}img{display:block;width:100%;height:auto}footer{margin-top:22px;text-align:center}
+#toggleOptions{margin-top:20px}#toggleOptions:before{content:"＋ ";color:#34522a}#toggleOptions[aria-expanded=true]:before{content:"− "}
+#advanced{background:#f5ecdb;border:1px solid #bcab8e;padding:18px;margin-top:12px;border-radius:7px}
+#advanced h3{margin:0 0 16px;font-size:18px}#advanced fieldset{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #bcae93}
+.methods{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}.methods label{display:flex;align-items:center;gap:7px;cursor:pointer}
+#repeatBox{margin-top:12px}input[type=number]{width:108px;padding:6px 8px;border:1px solid #93aeb3;border-radius:5px;font:inherit;color:inherit}#cost{color:#8b4712}#activeOptions{color:#34522a}
+
+button[type=submit]{background:#9cb57b;color:#101b09;border:1px solid #708b50}
+#results{background:white;padding:16px}
+.help{font:bold 15px/1 Helvetica,Arial,sans-serif;border:1px solid #776b55;background:white;color:black;border-radius:50%;width:24px;height:24px;padding:0;vertical-align:middle;cursor:help}
+.help:hover,.help:focus{background:#34482a;color:white}
+[role=tooltip]{position:fixed;z-index:10;background:#222;color:white;font:16px/1.4 Helvetica,Arial,sans-serif;width:min(330px,94vw);padding:10px 14px;border-radius:5px;box-shadow:0 3px 10px #0003;max-height:48vh;overflow:auto}
+@media(max-width:760px){body,aside{font-size:17px}nav{font-size:16px;padding:4px}nav a{padding:6px 8px}#advanced{padding:12px}.choice{gap:6px}input[type=file]{font-size:14px}}
+
+nav{background:#b1c27c;padding:0 clamp(8px,4.5vw,50px)}
+nav a{padding:6px 8px}
+nav a[aria-current]{color:#555}
+header{background:#9cb57b;padding:18px 0 12px}
+header>div{width:100%;padding:0 10px}
+h1{font-variant:small-caps;font-size:clamp(30px,4.45vw,50px);margin:0;line-height:1.2}
+main{border-radius:0 0 6px 6px}
+input[type=file]{background:transparent;border:none;padding:0;color:inherit}
+input[type=file]::file-selector-button{background:#fff;border:1px solid #999;color:#212529;font-weight:400}
+.info summary{width:fit-content}
+.info:not([open]) summary span:last-child,.info[open] summary span:first-child{display:none}
+.info p{color:inherit;font:inherit;margin-top:12px}
+@media(max-width:960px){header>div{width:100%}nav{padding:0 4px}}
+#job{overflow-wrap:anywhere}
+#job h2{font-size:clamp(22px,3vw,30px)}
+#job h3{font-size:24px}
+#state{font-style:italic;color:#305326}
+#state.bad{color:#92231c}
+#job details{margin:22px 0}
+#log{max-height:16em;overflow:auto;background:#fffaf1;padding:16px;white-space:pre-wrap;font:15px/1.55 monospace}
+#plots figure{padding:15px;background:white;border-radius:4px}
+#plots img{max-width:1100px;margin:12px 0}
+#plots a{font-size:16px}
+#job figcaption{font-size:18px}
+#job #results{background:transparent;padding:18px 0}
+#outputs{margin-bottom:24px}
+#outputs a{display:block;width:fit-content}
+
+main{overflow-wrap:anywhere;min-height:65vh}
+main h2:not(:first-child){margin-top:1.2em}
+main h3{margin-top:1em;font-size:24px}
+main h4{margin:0 0 12px;font-size:18px;font-weight:400}
+main hr{border:0;border-top:1px solid #afa184;margin:28px 0}
+main a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav aria-label="Clumpak"><a href="index.html">Main Pipeline</a>
+<a href="distruct.html">Distruct for many K’s</a>
+<a href="compareDifferentPrograms.html">Compare</a>
+<a href="bestK.html">Best K</a>
+<a href="download.html">Download</a>
+<a href="help.html">Help</a>
+<a href="contact.html" aria-current="page">Contact &amp; Citing</a>
+<a href="issues.html">Issues</a></nav>
+<header><div>Prof. Itay Mayrose Lab - Plant Evolution, bioinformatics, &amp; comparative genomics
+<h1>Clumpak - <u>Clu</u>ster <u>M</u>arkov <u>P</u>ackager <u>A</u>cross <i><u>K</u></i></h1></div></header>
+<main>
+<h2>Contact</h2>
+			<p>For questions or suggestions, please contact:</p>
+			<p>
+				<a href="mailto:evolseq@tauex.tau.ac.il?Subject=CLUMPAK">evolseq@tauex.tau.ac.il</a>
+            </p>
+            <p>
+                <a href="http://www.tau.ac.il/~itaymay/">Mayrose Lab</a>, Tel Aviv University<br>
+            </p>
+			<h2>Citing</h2>
+			<p>"CLUMPAK: a program for identifying clustering modes and
+			packaging population structure inferences across K". </p>
+			<p>Kopelman, Naama M; Mayzel, Jonathan; Jakobsson, Mattias; Rosenberg, Noah A; Mayrose, Itay.</p> 
+			<p>Molecular Ecology Resources 15(5): 1179-1191, doi: 10.1111/1755-0998.12387</p>
+			<br>
+</main>
+</body></html>

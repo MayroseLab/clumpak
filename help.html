@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLUMPAK · Help</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:100%;background:#f9f9f7;color:#212529;font:20px/1.5 Helvetica,Arial,sans-serif}
+nav{display:flex;flex-wrap:wrap;background:#f8f9fa;padding:8px 5%}
+nav a{padding:8px;color:#777;text-decoration:none}
+nav a:hover,nav a[aria-current]{background:#9cb57b;color:black}
+header{text-align:center;font-size:16px;color:black;padding:14px 8px}
+h1,h2,h3{font-weight:500;line-height:1.2;color:#212529;margin:6px 0 12px}
+h1{font-size:clamp(28px,4.3vw,50px)}h2{font-size:32px}h3{font-size:28px}
+main{background:#e3cfac;padding:clamp(16px,4.5vw,50px);border-radius:6px}
+aside{font-size:18px;padding-top:16px;border-top:1px solid #afa184;margin-top:22px;overflow-wrap:anywhere}
+p{margin:0 0 14px}section{margin-top:26px;border-top:1px solid #afa184;padding-top:18px}
+figure{margin:20px 0}a,summary{color:#0645ab;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+details{margin:5px 0 18px}details p,small,footer{color:#413d36;font-size:16px}small{display:block;margin:4px 0}
+fieldset{padding:0;border:0;margin:0;min-width:0}legend,b{font-weight:650}legend{padding:0;margin-bottom:8px}
+.group{border-block:1px solid #bcae93;padding:16px 0;margin:18px 0}
+.choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 0}
+.choice label{display:flex;align-items:center;gap:9px;min-width:165px;font-weight:600;cursor:pointer}
+input[type=radio]{width:18px;height:18px;accent-color:#436536;margin:0}
+input[type=file]{display:block;font:inherit;font-size:16px;width:100%;padding:5px;border:1px solid #a99473;border-radius:6px;margin-top:9px;color:#212529;background:#fff}
+input::file-selector-button,button{font:inherit;font-weight:600;border:0;border-radius:5px;background:#faf8f2;color:#212529;padding:9px 15px;cursor:pointer}
+input::file-selector-button{margin-right:12px}button[type=submit]{background:#34522a;color:white}
+button:hover,input::file-selector-button:hover{filter:brightness(.95)}button:disabled{opacity:.6}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+#status{overflow-wrap:anywhere;font-weight:600}#status:empty{margin:0}#status.bad{color:#a12525}
+[hidden]{display:none!important}.scroll{overflow:auto;margin-top:20px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:16px}td,th{padding:8px;text-align:left;border-bottom:1px solid #bcae93}th{background:#eff5f7}
+figure{margin-top:25px}figcaption{font-weight:600}img{display:block;width:100%;height:auto}footer{margin-top:22px;text-align:center}
+#toggleOptions{margin-top:20px}#toggleOptions:before{content:"＋ ";color:#34522a}#toggleOptions[aria-expanded=true]:before{content:"− "}
+#advanced{background:#f5ecdb;border:1px solid #bcab8e;padding:18px;margin-top:12px;border-radius:7px}
+#advanced h3{margin:0 0 16px;font-size:18px}#advanced fieldset{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #bcae93}
+.methods{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}.methods label{display:flex;align-items:center;gap:7px;cursor:pointer}
+#repeatBox{margin-top:12px}input[type=number]{width:108px;padding:6px 8px;border:1px solid #93aeb3;border-radius:5px;font:inherit;color:inherit}#cost{color:#8b4712}#activeOptions{color:#34522a}
+
+button[type=submit]{background:#9cb57b;color:#101b09;border:1px solid #708b50}
+#results{background:white;padding:16px}
+.help{font:bold 15px/1 Helvetica,Arial,sans-serif;border:1px solid #776b55;background:white;color:black;border-radius:50%;width:24px;height:24px;padding:0;vertical-align:middle;cursor:help}
+.help:hover,.help:focus{background:#34482a;color:white}
+[role=tooltip]{position:fixed;z-index:10;background:#222;color:white;font:16px/1.4 Helvetica,Arial,sans-serif;width:min(330px,94vw);padding:10px 14px;border-radius:5px;box-shadow:0 3px 10px #0003;max-height:48vh;overflow:auto}
+@media(max-width:760px){body,aside{font-size:17px}nav{font-size:16px;padding:4px}nav a{padding:6px 8px}#advanced{padding:12px}.choice{gap:6px}input[type=file]{font-size:14px}}
+
+nav{background:#b1c27c;padding:0 clamp(8px,4.5vw,50px)}
+nav a{padding:6px 8px}
+nav a[aria-current]{color:#555}
+header{background:#9cb57b;padding:18px 0 12px}
+header>div{width:100%;padding:0 10px}
+h1{font-variant:small-caps;font-size:clamp(30px,4.45vw,50px);margin:0;line-height:1.2}
+main{border-radius:0 0 6px 6px}
+input[type=file]{background:transparent;border:none;padding:0;color:inherit}
+input[type=file]::file-selector-button{background:#fff;border:1px solid #999;color:#212529;font-weight:400}
+.info summary{width:fit-content}
+.info:not([open]) summary span:last-child,.info[open] summary span:first-child{display:none}
+.info p{color:inherit;font:inherit;margin-top:12px}
+@media(max-width:960px){header>div{width:100%}nav{padding:0 4px}}
+#job{overflow-wrap:anywhere}
+#job h2{font-size:clamp(22px,3vw,30px)}
+#job h3{font-size:24px}
+#state{font-style:italic;color:#305326}
+#state.bad{color:#92231c}
+#job details{margin:22px 0}
+#log{max-height:16em;overflow:auto;background:#fffaf1;padding:16px;white-space:pre-wrap;font:15px/1.55 monospace}
+#plots figure{padding:15px;background:white;border-radius:4px}
+#plots img{max-width:1100px;margin:12px 0}
+#plots a{font-size:16px}
+#job figcaption{font-size:18px}
+#job #results{background:transparent;padding:18px 0}
+#outputs{margin-bottom:24px}
+#outputs a{display:block;width:fit-content}
+
+main{overflow-wrap:anywhere;min-height:65vh}
+main h2:not(:first-child){margin-top:1.2em}
+main h3{margin-top:1em;font-size:24px}
+main h4{margin:0 0 12px;font-size:18px;font-weight:400}
+main hr{border:0;border-top:1px solid #afa184;margin:28px 0}
+main a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav aria-label="Clumpak"><a href="index.html">Main Pipeline</a>
+<a href="distruct.html">Distruct for many K’s</a>
+<a href="compareDifferentPrograms.html">Compare</a>
+<a href="bestK.html">Best K</a>
+<a href="download.html">Download</a>
+<a href="help.html" aria-current="page">Help</a>
+<a href="contact.html">Contact &amp; Citing</a>
+<a href="issues.html">Issues</a></nav>
+<header><div>Prof. Itay Mayrose Lab - Plant Evolution, bioinformatics, &amp; comparative genomics
+<h1>Clumpak - <u>Clu</u>ster <u>M</u>arkov <u>P</u>ackager <u>A</u>cross <i><u>K</u></i></h1></div></header>
+<main>
+<p>
+                CLUMPAK aids users in automating the process of analyzing the results of genotype clustering programs such as STRUCTURE. CLUMPAK separates groups of runs representing distinct solutions, and identifies an optimal cluster label alignment across different values of K, simplifying the comparison of clustering results across K. In addition, CLUMPAK implements a method for the identification of a preferred choice of K, and a comparison test for solutions obtained by different programs, models, or subsets of data.
+            </p>
+            <h2>1. Introduction</h2>
+            <p>
+                <u>Overview</u>
+            </p>
+            <p>
+                Clustering individuals into populations, based on multi-locus genotypes, has become a critical step in population genetics studies. Many different programs have been developed in order to face the challenge of dividing individuals into a predefined number of populations, K. The most widely used of these programs is STRUCTURE (Pritchard et al. 2000; Falush et al. 2003; Falush et al. 2007; Hubisz et al. 2009). We refer to these methods as STRUCTURE-like (Weiss and Long 2009). The result of a single cluster analysis is typically given as a matrix, [Q]ik, which contains for each individual i the membership coefficients of that individual in each of the k clusters. These coefficients can be interpreted as membership probabilities or as the fraction of the genome with membership in the cluster.
+            </p>
+            <p>
+                Many of the STRUCTURE-like programs are stochastic, and have the propensity of producing different outcomes for replicate runs, even when the same choice of model and parameters is used. For this reason, users often conduct multiple runs for the same model and parameters. Distinct solutions can be the result of multimodality in the solution space, or the result of label switching between clusters. In addition, since the user needs to define the number of clusters, many times a range of K values is used, each with multiple independent runs. Thus, the user is faced with the challenge of summing up and comparing hundreds, and sometimes thousands, of runs, within and across K values.
+            </p>
+            <p>
+                CLUMPAK - Clustering Markov Packager Across K - was developed in order to aid users in analyzing the results of STRUCTUE-like programs. The software offers a few alternative modes of action, with the main one offering a full pipeline for the summation and graphical illustration of the results obtained by STRUCTURE or other STRUCTURE-like programs. The input to CLUMPAK is STRUCTURE outputs or Q-matrices obtained by STRUCTURE or by other STRUCTURE-like programs, properly formatted to match one of the three input formats supported by CLUMPAK. Additional features allow comparison of programs or models and selecting the preferred value of K according to the method of Evanno et al. (Evanno et al. 2005)
+            </p>
+            <p>
+                <u>Aims</u>
+            </p>
+            <p>
+                CLUMPAK was designed to aid users in four main objectives:
+                <br>(1) Separate distinct solutions obtained from STRUCTURE-like programs.
+                <br>(2) Compare and align solutions obtained for different K values.
+                <br>(3) Compare results obtained using different models/data subsets/programs.
+                <br>(4) Indicate the preferred value of K according to Evanno et al.
+            </p>
+            <h2>2. Getting started</h2>
+            <p>
+                <u>Standalone version</u>
+            </p>
+            <p>
+                If you would like to install CLUMPAK on a local Linux machine, <i><a href="download.html">Download the current version</a></i>.
+                Detailed instructions are provided in <a href="download/CLUMPAK_Documentation.pdf"><i>CLUMPAK Documentation</i></a>.
+                The following text refers mainly to the online version, but the online and standalone versions are almost identical and have the same functionality.
+            </p>
+            <h2>3. Input files and optional parameters</h2>
+            <p>
+                The input to all of CLUMPAK’s features includes the result files as obtained through the STRUCTURE (or a STRUCTURE-like) program. CLUMPAK supports three formats for result files:
+            </p>
+            <p>
+                (1) Full STRUCTURE results (example: <a href="examples/structure_output.txt" download><i>structure_output.txt</i></a>).
+                <br>(2) A shortened/truncated STRUCTURE format (hereafter referred to as STRUCTURE-Q, example:  <a href="examples/truncated_structure_output.txt" download><i>truncated_structure_output.txt</i></a>).
+                <br>(3) Simple Q-matrix (example: <a href="examples/simple_Q_output.txt" download><i>simple_Q_output.txt</i></a>).
+            </p>
+            <p>
+                The input to all of CLUMPAK’s features includes the result files as obtained through the STRUCTURE (or a STRUCTURE-like) program. CLUMPAK supports three formats for result files:
+            </p>
+            <p>
+                Here is an explanation on the two Q-matrices formats (2 & 3 above): if NUM_INDS is the number of individuals in your data, and K is the number of predefined populations (i.e. clusters), then the simple Q-matrix (format 3) should contain NUM_INDS rows with K columns per row. Each row shows the membership coefficients for one individual. See Simple_Q.txt for an example. A STRUCTURE-Q (format 2) is different from the simple Q-matrix in that that it contains five additional columns before the membership coefficients, with the forth one being the population ID for each individual. CLUMPAK uses this population ID for graphical purposes. The other additional columns are ignored.
+            </p>
+            <p>
+                If simple Q-matrices are provided, an additional file is required that contains the populations IDs for the individuals in the data – a populations_file
+                (see <a href="examples/toy_data_populations_file.txt" download><i>toy_data_populations_file.txt</i></a>).
+                This file should have the same number of lines as the Q-matrix file (i.e. NUM_INDS rows), where each line contains an integer that codes for the population ID. The order of individuals in result files (i.e. Q-matrices) and the populations_file should match.
+            </p>
+            <p>
+                <b>How to zip your result files:</b> If you use Linux, you can use the command ‘zip’ to zip files:
+                zip my_data.zip file1 file2 file3 ..etc..  If you are using Windows, you can use WinRAR with the ‘zip’ option to zip files.
+            </p>
+            <p>
+                <u>‘Advanced options’ files </u>
+            </p>
+            <p>
+                For the main pipeline, ‘DISTRUCT for many K’s’, and ‘Compare’ features, there are a number of other optional input files:
+                <br>(1)	labels_file - contains text labels for populations
+                (see <a href="examples/toy_data_labels.txt" download><i>toy_data_labels.txt</i></a>).
+                This file is optional, and affects only the graphical representation of the results. If provided, the order of populations in the produced figure will reflect their order in the labels_file, and the labels will be used below the figure. In case it is not provided, population codes will be extracted the results files.
+                <br>(2)	colors_file - contains colors to be used in the produced figures
+                (see <a href="examples/colors_file.txt" download><i>colors_file.txt</i></a>).
+                Colors recognized by CLUMPAK are those that are recognized by DISTRUCT, please consult the DISTRUCT manual for a full list of colors. Colors should be numbered and ordered, such that the number of colors equal to or larger than the largest K value in the result files.
+                <br>(3)	Drawparams file - confronts the format of DISTRUCT’s drawparams file
+                (see <a href="examples/drawparams.txt" download><i>drawparams.txt</i></a>).
+                Please consult the DISTRUCT manual for additional details.
+            </p>
+            <p>
+                <u>‘Advanced options’ parameters </u>
+            </p>
+            <p>
+                CLUMPAK calls CLUMPP (Jakobsson and Rosenberg 2007) for determining the similarity of runs within a single K value, both in the main pipeline and in the ‘Compare’ feature. The LargeKGreedy algorithm of CLUMPP is called, and by default 2000 repeats are being used (see the CLUMPP manual for further details). You can alter this default value through the website, but if your chosen value is likely to lead to too large running times on our server, we will set the value back to the default.
+            </p>
+            <p>
+                CLUMPAK uses the MCL program (Enright et al. 2002; Van Dongen 2008) in order to separate distinct solutions of runs within a single K value, both in the main pipeline and in the ‘Compare’ feature. CLUMPAK explores a range of thresholds for the inclusion of edges in the graph, and the threshold is determined independently for each K value. Alternatively, a fixed threshold can be determined by the user, by choosing the ‘User defined’ option on the website. The value of the threshold should be equal to or larger than 0, and smaller than 1, but small values are not recommended, as they may prevent the separation of distinct modes.
+            </p>
+            <h2>4. Usage options</h2>
+            <p>
+                CLUMPAK offers four modes of action – the main pipeline, DISTRUCT for many K’s, Compare, and Best K by Evanno.
+            </p>
+            <p>
+                <i><u><a href="index.html">Main Pipline</a></u></i>
+            </p>
+            <p>
+                The main pipeline of CLUMPAK aims helping the users through the entire process of summing and presenting the results of STRUCTURE-like programs. The input for the main pipeline is a set of STRUCTURE runs, or Q-matrices obtained from STRUCUTRE-like programs, produced for the same data set for a range of K values. For example, the input might be made of 10 runs for each K value, with K ranging between 2 to 10.
+            </p>
+            <p>
+                CLUMPAK expects the result files, regardless of their format, to be zipped in one of the following manner:
+                <br><b>A.</b> Zip together all your results to one zip file, without separating different K values. Note that you should zip the files – and not a directory containing the files.
+                <br><b>B.</b> First, for each K value, zip together all the runs; second, the zip files for different K values should be zipped together.
+                <br>Whether you chose to follow A. or B., you need to upload one zip file which contains all the results you previously obtained from STRUCTURE or an alternative STRUCTURE-like program. If your input is in the simple Q-matrix format (i.e. ADMIXTURE format), you are required to upload an additional file - a populations_file, which will identify the population code for each individual
+                (see <a href="examples/toy_data_populations_file.txt" download><i>toy_data_populations_file.txt</i></a>).
+            </p>
+            <p>
+                Optional input files are the label_file, colors_file and drawparams_file
+                (see
+                <a href="examples/toy_data_labels.txt" download><i>toy_data_labels.txt</i></a>,
+                <a href="examples/colors_file.txt" download><i>colors_file.txt</i></a>,
+                and
+                <a href="examples/drawparams.txt" download><i>drawparams.txt</i></a>).
+            </p>
+            <p>
+                <i><u><a href="distruct.html">DISTRUCT for many K’s</a></u></i>
+            </p>
+            <p>
+                The ‘Distruct for many K’s’ feature aims at helping users align single results obtained for different K values. These single results might be individual runs or averages obtained for multiple independent runs. The required input is a zip file which contains a single result for each K value. For example, if the K value range is between 2 to 10, than 8 result files should be zipped together. Result files can be provided in any one of the three supported formats. If your input is in the simple Q-matrix format, you are required to upload an additional file - a populations_file, which will identify the population code for each individual
+                (see <a href="examples/toy_data_populations_file.txt" download><i>toy_data_populations_file.txt</i></a>).
+            </p>
+            <p>
+                CLUMPAK expects the result files, regardless of their format, to be zipped in the following manner:  Zip together all your results to one zip file, without separating different K values. Note that you should zip the files – and not a directory containing the files.
+            </p>
+            <p>
+                Optional input files are the label_file, colors_file and drawparams_file
+                (see
+                <a href="examples/toy_data_labels.txt" download><i>toy_data_labels.txt</i></a>,
+                <a href="examples/colors_file.txt" download><i>colors_file.txt</i></a>,
+                and
+                <a href="examples/drawparams.txt" download><i>drawparams.txt</i></a>).
+            </p>
+            <p>
+                <i><u><a href="compareDifferentPrograms.html">Compare</a></u></i>
+            </p>
+            <p>
+                The ‘Compare’ feature aims at helping users determine whether the results obtained for a single K value (using the same set of individuals) with different programs, modeling assumptions, or different subsets of markers, are significantly different. The required input is a zip file which contains two zip files, each holding the result files obtained from one model/program/subset of data. The two sets of results are required to have the same number and order of individuals as well as the same number of clusters assumed (K). Result files can be provided in any one of the three supported formats. If your input is in the simple Q-matrix format, you are required to upload an additional file - a populations_file, which will identify the population code for each individual
+                (see <a href="examples/toy_data_populations_file.txt" download><i>toy_data_populations_file.txt</i></a>).
+            </p>
+            <p>
+                CLUMPAK expects the result files, regardless of their format, to be zipped in the following manner:  Zip together all your results from the first model to one zip file, without separating different K values. Note that you should zip the files – and not a directory containing the files. Repeat for the second model. Now zip together the two zip files. Note that you should zip the zip files – and not a directory containing the zip files.
+            </p>
+            <p>
+                Optional input files are the label_file, colors_file and drawparams_file
+                (see
+                <a href="examples/toy_data_labels.txt" download><i>toy_data_labels.txt</i></a>,
+                <a href="examples/colors_file.txt" download><i>colors_file.txt</i></a>,
+                and
+                <a href="examples/drawparams.txt" download><i>drawparams.txt</i></a>).
+            </p>
+            <p>
+                <i><u><a href="bestK.html">Best K by Evanno</a></u></i>
+            </p>
+            <p>
+                The required input is the result files of STRUCTURE runs, which were produced for the same data set for a range of K values. For example, the input might be composed of 10 runs for each K value, with K ranging between 2 to 10. This feature is currently supported only for STRUCTURE outputs, and the Q-matrices formats are not supported, since likelihood (or log-likelihood) values are required. The results should be zipped as explained under the Main pipeline section above.
+            </p>
+            <h2>5. How to cite this program</h2>
+            <p>"CLUMPAK: a program for identifying clustering modes and
+			packaging population structure inferences across K". </p>
+			<p>Kopelman, Naama M; Mayzel, Jonathan; Jakobsson, Mattias; Rosenberg, Noah A; Mayrose, Itay.</p> 
+			<p>Molecular Ecology Resources 15(5): 1179-1191, doi: 10.1111/1755-0998.12387</p>
+            <p>
+                <h2>6. References</h2>
+            </p>
+            <p>
+                Alexander, D. H., J. Novembre and K. Lange, 2009 Fast model-based estimation of ancestry in unrelated individuals. Genome Res. 19: 1655-1664.
+            </p>
+            <p>
+                Alexander, D. H., and K. Lange, 2011 Enhancements to the ADMIXTURE algorithm for individual ancestry estimation. BMC Bioinformatics 12: 246.
+            </p>
+            <p>
+                Enright, A. J., S. Van Dongen and C. A. Ouzounis, 2002 An efficient algorithm for large-scale detection of protein families. Nucleic Acids Res. 30: 1575-1584.
+            </p>
+            <p>
+                Evanno, G., S. Regnaut and J. Gould, 2005 Detecting the number of clusters of individuals using the software structure: a simulation study. Mol. Ecol. 14: 2611-2620.
+            </p>
+            <p>
+                Falush, D., M. Stephens and J. K. Pritchard, 2003 Inference of population structure using multilocus genotype data: linked loci and correlated allele frequencies. Genetics 164: 1567-1587.
+            </p>
+            <p>
+                Falush, D., M. Stephens and J. K. Pritchard, 2007 Inference of population structure using multilocus genotype data: dominant markers and null alleles. Mol. Ecol. Notes 7: 574-578.
+            </p>
+            <p>
+                Hubisz, M. J., D. Falush, M. Stephens and J. K. Pritchard, 2009 Inferring weak population structure with the assistance of sample group information. Mol. Ecol. Resour. 9: 1322-1332.
+            </p>
+            <p>
+                Jakobsson, M., and N. A. Rosenberg, 2007 CLUMPP: a cluster matching and permutation program for dealing with label switching and multimodality in analysis of population structure. Bioinformatics 23: 1801-1806.
+            </p>
+            <p>
+                Pritchard, J. K., M. Stephens and P. Donnelly, 2000 Inference of population structure using multilocus genotype data. Genetics 155: 945-959.
+            </p>
+            <p>
+                Rosenberg, N. A., 2004 DISTURCT: a program for the graphical display of population structure. Mol. Ecol. Notes 4: 137-138.
+            </p>
+            <p>
+                Van Dongen, S., 2008 Graph clustering via a discrete uncoupling process. SIAM J. Matrix Anal. Appl. 30: 121-141.
+            </p>
+            <p>
+                Weiss, K. M., and J. C. Long, 2009 Non-Darwinian estimation: my ancestors, my genes' ancestors. Genome Res. 19: 703-710.
+            </p>
+</main>
+</body></html>

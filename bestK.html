@@ -82,10 +82,10 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 <a href="distruct.html">Distruct for many K’s</a>
 <a href="compareDifferentPrograms.html">Compare</a>
 <a href="#mainPipe" aria-current="page">Best K</a>
-<a href="https://clumpak.evolseq.net/clumpak/download.html" target="_blank" rel="noopener">Download</a>
-<a href="https://clumpak.evolseq.net/clumpak/help.html" target="_blank" rel="noopener">Help</a>
-<a href="https://clumpak.evolseq.net/clumpak/contact.html" target="_blank" rel="noopener">Contact &amp; Citing</a>
-<a href="https://clumpak.evolseq.net/clumpak/issues.html" target="_blank" rel="noopener">Issues</a></nav>
+<a href="download.html">Download</a>
+<a href="help.html">Help</a>
+<a href="contact.html">Contact &amp; Citing</a>
+<a href="issues.html">Issues</a></nav>
 <header><div>Prof. Itay Mayrose Lab - Plant Evolution, bioinformatics, &amp; comparative genomics
 <h1>Clumpak - <u>Clu</u>ster <u>M</u>arkov <u>P</u>ackager <u>A</u>cross <i><u>K</u></i></h1></div></header>
 <main id="mainPipe">
@@ -97,7 +97,7 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 					In addition, we also use ln(Pr(X|K) values in order to identify the k for which Pr(K=k) is highest (as described in STRUCTURE's manual, section 5.1).
 				</p>
 <section><details class="info"><summary><h3>Run Best K estimation (click for <u><i>Instructions</i></u>):</h3></summary>
-<p>There are two formats supported for this calculation: one option is to zip full STRUCTURE result files, which were produced for the same data set and for a range of K values. For example, the input might be made of 10 runs for each K value, with K ranging between 2 to 10. A second option, which allows for users of other STURCUTE-like programs to perform this calculation, is to provide CLUMPAK with a text file containing two columns – the first designates K values, and the second designates the perspective log probability of data (or log likelihood) values. Each single run is represented by a line in this file, and multiple rows for each K are expected. See the <a href="https://clumpak.evolseq.net/clumpak/help.html" target="_blank" rel="noopener"><i>Help</i></a> section or the links below for examples.</p>
+<p>There are two formats supported for this calculation: one option is to zip full STRUCTURE result files, which were produced for the same data set and for a range of K values. For example, the input might be made of 10 runs for each K value, with K ranging between 2 to 10. A second option, which allows for users of other STURCUTE-like programs to perform this calculation, is to provide CLUMPAK with a text file containing two columns – the first designates K values, and the second designates the perspective log probability of data (or log likelihood) values. Each single run is represented by a line in this file, and multiple rows for each K are expected. See the <a href="help.html" target="_blank" rel="noopener"><i>Help</i></a> section or the links below for examples.</p>
 <p>If you are zipping your files on Windows, we recommend using WinRAR with the 'zip' option. Linux users can use the 'zip' command.</p>
 </details>
 <form id="run"><fieldset id="inputs"><legend>Input format</legend>
@@ -132,7 +132,7 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 <small>A dash indicates an undefined value. Green cells mark the highest values for each method.</small>
 <div class="actions"><a id="archive" download="best-K-results.zip">Download results ZIP</a><a id="statsLink" download="best-K.tsv">Download statistics TSV</a></div>
 </section></div><a href="#mainPipe">Back to Best K estimation</a></div>
-<aside>For support, email <a href="mailto:evolseq@tauex.tau.ac.il?subject=CLUMPAK%20support">evolseq@tauex.tau.ac.il</a> or check <a href="https://clumpak.evolseq.net/clumpak/issues.html" target="_blank" rel="noopener">Known Issues</a>.</aside>
+<aside>For support, email <a href="mailto:evolseq@tauex.tau.ac.il?subject=CLUMPAK%20support">evolseq@tauex.tau.ac.il</a> or check <a href="issues.html" target="_blank" rel="noopener">Known Issues</a>.</aside>
 </main>
 <script>
 'use strict';
