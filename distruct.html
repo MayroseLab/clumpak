@@ -70,6 +70,7 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 #job #results{background:transparent;padding:18px 0}
 #outputs{margin-bottom:24px}
 #outputs a{display:block;width:fit-content}
+.info summary{color:inherit;text-decoration:none}.info summary h3{display:inline;font-size:clamp(20px,3vw,28px)}.info summary u{color:#0645ab}
 </style>
 </head>
 <body>
@@ -85,22 +86,23 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 <h1>Clumpak - <u>Clu</u>ster <u>M</u>arkov <u>P</u>ackager <u>A</u>cross <i><u>K</u></i></h1></div></header>
 <main id="mainPipe">
 
-<div id="entry"><h2>Distruct for many K’s</h2>
+<div id="entry"><h2>Distruct for many K's</h2>
 <p>This feature of CLUMPAK enables the user to upload single results for each K value, and have CLUMPAK find the best alignment of the results across the range of K values. This alignment enables the production of a figure with the entire range of K values nicely organized for comparison or publication.</p>
-<details class="info"><summary><span>Show more</span><span>Show less</span></summary>
-<p>Choose one STRUCTURE report or one ADMIXTURE Q matrix per K. Keep individuals in the same order across all files. Zip the runs together. To compare replicate runs at the same K, use the <a href="index.html">Main Pipeline</a>.</p>
-<p>For STRUCTURE, an optional labels file sets population names and display order. For ADMIXTURE, supply one population code per individual in matrix row order, or leave the populations file empty to display one group.</p></details>
-<section><h3>Run Distruct for many K’s</h3>
+<section><details class="info"><summary><h3>Run Distruct for many K's (click for <u><i>Instructions</i></u>):</h3></summary>
+<p>The required input is a zip file which contains a single result for each K value. Results can be provided in one of the three supported formats. For a detailed explanation of the format please consult our <a href="https://clumpak.evolseq.net/clumpak/help.html" target="_blank" rel="noopener"><i>Help</i></a> section.</p>
+<p>A second input file, which is optional and affects only the graphical display of the results, is a text file which contains two columns: the first column contains the population code (an integer) for each population, and the second column contains the population name. This format of this file is identical to the format of INFILE_LABEL_BELOW in DISTRUCT. If the file is found, the input order of populations on the rows of the file will be used for the left-right order of graphing of populations. If this file is not provided, the default is to print the population codes as labels.</p>
+<p>If you are zipping your files on Windows, we recommend using WinRAR with the 'zip' option. Linux users can use the 'zip' command.</p>
+</details>
 <form id="run" name="structureServerForm">
 <fieldset id="inputs">
 <label for="data"><b>Upload ZIP file containing STRUCTURE or ADMIXTURE runs</b></label> <button type="button" class="help" aria-label="Help for Upload ZIP file containing STRUCTURE or ADMIXTURE runs" aria-describedby="tip0">?</button><span role="tooltip" id="tip0" hidden>This zip should contain a single run for each K value</span>
 <input type="file" name="structureZipFile" id="data" accept=".zip" required>
-<small>Include exactly one run per K. Up to 5,000 individuals and 102.4 MB across all uploads.</small>
+
 <div class="group"><fieldset>
 <legend>Format of the uploaded result files</legend>
-<div class="choice"><label><input type="radio" name="inputtype" value="structure" checked>STRUCTURE</label> <button type="button" class="help" aria-label="Help for STRUCTURE" aria-describedby="tipStructure">?</button><span role="tooltip" id="tipStructure" hidden>choose this option if your results were generated using STRUCTURE</span>
+<div class="choice"><label><input type="radio" name="inputtype" value="structure" checked>STRUCTURE</label> 
 <a href="examples/Structure_distuct_4_many_Ks_input.zip" download>Example ZIP</a></div>
-<div class="choice"><label><input type="radio" name="inputtype" value="admixture">ADMIXTURE</label> <button type="button" class="help" aria-label="Help for ADMIXTURE" aria-describedby="tipAdmixture">?</button><span role="tooltip" id="tipAdmixture" hidden>choose this option if your results were generated using a STRUCTURE-like program other than STRUCTURE, and are uploaded as simple Q-matrices. </span>
+<div class="choice"><label><input type="radio" name="inputtype" value="admixture">ADMIXTURE</label> 
 <a href="examples/many-K-Q.zip" download>Example ZIP</a></div>
 
 </fieldset></div>
@@ -118,12 +120,12 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 <div id="advanced" hidden>
 <h3 style="margin-top:24px">Graphical options</h3>
 <label for="draw"><b>Upload a DISTRUCT drawparams file</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload a DISTRUCT drawparams file (optional)" aria-describedby="tip8">?</button><span role="tooltip" id="tip8" hidden>This file is identical to the drawparams file used by DISTRUCT. Please see the manual for details</span> · <a href="examples/many-k/drawparams.txt" download>Example drawparams</a>
-<small>Use the example for vertical population labels. CLUMPAK sets the input files, dimensions and individual width automatically and turns off top labels.</small>
+
 <input type="file" id="draw" name="drawparamsFile">
 <button id="clearDraw" type="button" hidden>Remove drawparams</button>
 <div style="margin-top:18px">
 <label for="colors"><b>Upload a DISTRUCT colors file</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload a DISTRUCT colors file (optional)" aria-describedby="tip9">?</button><span role="tooltip" id="tip9" hidden>This file specifies the colors to be used by DISTRUCT. Please see the manual for details</span> · <a href="examples/many-k/colors_file.txt" download>Example colors</a>
-<small>Use one cluster ID and color per line, such as <code>1 blue</code> or <code>2 color58</code>. Include every ID from 1 through the largest K. For grayscale, use shades from 0 to 1.</small>
+
 <input type="file" id="colors" name="colorsFile">
 <button id="clearColors" type="button" hidden>Remove colors</button>
 </div>

@@ -72,6 +72,7 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 #outputs a{display:block;width:fit-content}
 #similarity{background:white;width:auto;font-variant-numeric:tabular-nums}
 #similarity td{text-align:right}#modeKey{font-size:16px;overflow-wrap:anywhere}
+.info summary{color:inherit;text-decoration:none}.info summary h3{display:inline;font-size:clamp(20px,3vw,28px)}.info summary u{color:#0645ab}
 </style>
 </head>
 <body>
@@ -88,32 +89,33 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 <main id="mainPipe">
 
 <div id="entry"><h2>Compare Different Programs</h2>
-<p>Compare two programs, models or subsets of the same dataset. Both ZIP files must contain results for the same K and the same individuals in the same order.</p>
-<details class="info"><summary><span>Show more</span><span>Show less</span></summary>
-<p>CLUMPAK identifies the major and minor modes separately for each model. It then uses CLUMPP to measure similarity between every pair of retained modes. The numbers above the plots identify their rows and columns in the matrix.</p>
-<p>For mixed formats, CLUMPAK uses the STRUCTURE population IDs for both models. For two ADMIXTURE inputs, you can supply one shared populations file. The examples below contain 20 runs per model at K=6.</p></details>
-<section><h3>Run comparison</h3>
+<p>The compare feature of CLUMPAK allows the user to compare the results obtained for the same K value from different programs OR using the same program with a different model OR examining the same individuals using a different subset of the data. For example, for K=2 the user might have 10 runs obtained using STRUCTURE and 10 additional runs obtained using ADMIXTURE. As part of the compare feature, results are first examined separately (similarly to how runs are analyzed and summed in CLUMPAK's main pipeline). Cluster labels are aligned across K values, as well as across the two sets of results. In addition, CLUMPAK will analyze the two sets of results together in order to determine whether the two sets reach at different solutions.</p>
+<section><details class="info"><summary><h3>Run Compare Different Programs (click for <u><i>Instructions</i></u>):</h3></summary>
+<p>The required inputs are two zip files, each containing the results obtained from one model/program. The two sets of results will be compared, as explained above.</p>
+<p>A second input file, which is optional and affects only the graphical display of the results, is a text file which contains two columns: the first column contains the population code (an integer) for each population, and the second column contains the population name. The format of this file is identical to the format of INFILE_LABEL_BELOW in DISTRUCT. If the file is found, the input order of populations on the rows of the file will be used for the left-right order of graphing of populations. If this file is not provided, the default is to print the population codes as labels.</p>
+<p>If you are zipping your files on Windows, we recommend using WinRAR with the 'zip' option. Linux users can use the 'zip' command.</p>
+</details>
 <form id="run" name="structureServerForm">
 <fieldset id="inputs">
-<label for="data"><b>Model 1 — upload ZIP</b></label> <button type="button" class="help" aria-label="Help for Model 1 — upload ZIP" aria-describedby="tip0">?</button><span role="tooltip" id="tip0" hidden>Include one or more runs for a single K value.</span>
+<label for="data"><b>Model 1 — upload ZIP</b></label> <button type="button" class="help" aria-label="Help for Model 1 — upload ZIP" aria-describedby="tip0">?</button><span role="tooltip" id="tip0" hidden>This zip should contain runs for a single K value</span>
 <input type="file" name="structureZipFile" id="data" accept=".zip" required>
-<small>ZIP required, including for a single run. Up to 5,000 individuals and 102.4 MB across all uploads.</small>
+
 <div class="group"><fieldset>
 <legend>Format of the uploaded result files</legend>
-<div class="choice"><label><input type="radio" name="inputtype" value="structure" checked>STRUCTURE</label> <button type="button" class="help" aria-label="Help for STRUCTURE" aria-describedby="tipStructure">?</button><span role="tooltip" id="tipStructure" hidden>choose this option if your results were generated using STRUCTURE</span>
+<div class="choice"><label><input type="radio" name="inputtype" value="structure" checked>STRUCTURE</label> 
 <a href="examples/Structure_K6_model1.zip" download>Example ZIP</a></div>
-<div class="choice"><label><input type="radio" name="inputtype" value="admixture">ADMIXTURE</label> <button type="button" class="help" aria-label="Help for ADMIXTURE" aria-describedby="tipAdmixture">?</button><span role="tooltip" id="tipAdmixture" hidden>choose this option if your results were generated using a STRUCTURE-like program other than STRUCTURE, and are uploaded as simple Q-matrices. </span>
+<div class="choice"><label><input type="radio" name="inputtype" value="admixture">ADMIXTURE</label> 
 <a href="examples/Admixture_K6_model1.zip" download>Example ZIP</a></div>
 
 </fieldset></div>
-<label for="data2"><b>Model 2 — upload ZIP</b></label> <button type="button" class="help" aria-label="Help for Model 2 — upload ZIP" aria-describedby="tipSecond0">?</button><span role="tooltip" id="tipSecond0" hidden>Include one or more runs for a single K value.</span>
+<label for="data2"><b>Model 2 — upload ZIP</b></label> <button type="button" class="help" aria-label="Help for Model 2 — upload ZIP" aria-describedby="tipSecond0">?</button><span role="tooltip" id="tipSecond0" hidden>This zip should contain runs for the same K as the first file, but under a different model or program</span>
 <input type="file" name="structureZipFile2" id="data2" accept=".zip" required>
-<small>ZIP required, including for a single run. Up to 5,000 individuals and 102.4 MB across all uploads.</small>
+
 <div class="group"><fieldset>
 <legend>Format of the uploaded result files</legend>
-<div class="choice"><label><input type="radio" name="inputtype2" value="structure" checked>STRUCTURE</label> <button type="button" class="help" aria-label="Help for STRUCTURE" aria-describedby="tipSecondStructure">?</button><span role="tooltip" id="tipSecondStructure" hidden>choose this option if your results were generated using STRUCTURE</span>
+<div class="choice"><label><input type="radio" name="inputtype2" value="structure" checked>STRUCTURE</label> 
 <a href="examples/Structure_K6_model2.zip" download>Example ZIP</a></div>
-<div class="choice"><label><input type="radio" name="inputtype2" value="admixture">ADMIXTURE</label> <button type="button" class="help" aria-label="Help for ADMIXTURE" aria-describedby="tipSecondAdmixture">?</button><span role="tooltip" id="tipSecondAdmixture" hidden>choose this option if your results were generated using a STRUCTURE-like program other than STRUCTURE, and are uploaded as simple Q-matrices. </span>
+<div class="choice"><label><input type="radio" name="inputtype2" value="admixture">ADMIXTURE</label> 
 <a href="examples/Admixture_K6_model2.zip" download>Example ZIP</a></div>
 
 </fieldset></div>
@@ -131,7 +133,7 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 <div id="advanced" hidden>
 <h3>Computational options</h3>
 <fieldset>
-<legend>CLUMPP search method <button type="button" class="help" aria-label="Help for CLUMPP search method" aria-describedby="tip4">?</button><span role="tooltip" id="tip4" hidden>Full search tries every alignment and is practical only for small jobs. Greedy aligns runs one at a time. LargeKGreedy is faster for larger K.</span></legend>
+<legend>CLUMPP search method </legend>
 <div class="methods">
 <label><input type="radio" name="method" value="1"> Full search</label>
 <label><input type="radio" name="method" value="2"> Greedy</label>
@@ -139,38 +141,38 @@ input[type=file]::file-selector-button{background:#fff;border:1px solid #999;col
 </div>
 <small id="cost" hidden></small>
 <div id="repeatBox">
-<label for="repeats">Random input order repeats</label> <button type="button" class="help" aria-label="Help for Random input order repeats" aria-describedby="tip5">?</button><span role="tooltip" id="tip5" hidden>Each repeat changes the order of the input runs. More repeats explore more alignments and increase processing time.</span>
+<label for="repeats">Random input order repeats</label> 
 <input id="repeats" type="number" min="500" max="10000" step="100" value="2000" required>
-<small>500 to 10,000 in steps of 100. More repeats take longer.</small>
+
 </div>
 </fieldset>
 <fieldset>
-<legend>MCL similarity threshold <button type="button" class="help" aria-label="Help for MCL similarity threshold" aria-describedby="tip6">?</button><span role="tooltip" id="tip6" hidden>MCL groups similar runs into modes. A higher cutoff removes more connections between runs. Dynamic selects a separate cutoff for each K.</span></legend>
+<legend>MCL similarity threshold </legend>
 <div class="methods">
 <label><input type="radio" name="cut" value="auto" checked> Dynamic (default)</label>
 <label><input type="radio" name="cut" value="manual"> User defined</label>
 <input id="threshold" aria-label="Similarity threshold" type="number" min="0" max="0.99" step="0.01" value="0.50" required disabled hidden>
 </div>
-<small>Dynamic calculates a cutoff for each K. A fixed cutoff from 0 to 0.99 applies to all K values.</small>
+
 </fieldset>
 <fieldset>
-<legend>DISTRUCT minimum cluster size <button type="button" class="help" aria-label="Help for DISTRUCT minimum cluster size" aria-describedby="tip7">?</button><span role="tooltip" id="tip7" hidden>This fraction determines which minor modes appear in the plots. At 0.20 with 20 runs, a mode needs at least four runs. The major mode is always shown.</span></legend>
+<legend>DISTRUCT minimum cluster size </legend>
 <div class="methods">
 <label><input type="radio" name="sizeMode" value="auto" checked> Default (10%)</label>
 <label><input type="radio" name="sizeMode" value="manual"> User defined</label>
 <input id="fraction" aria-label="Minimum fraction of runs" type="number" min="0" max="0.95" step="0.05" value="0.50" required disabled hidden>
 </div>
-<small>Enter a fraction from 0 to 0.95 in steps of 0.05. For each K, the minimum is the number of runs times this fraction, rounded down. The major mode is always retained.</small>
+
 </fieldset>
 <button type="button" id="defaults">Restore computational defaults</button>
 <h3 style="margin-top:24px">Graphical options</h3>
 <label for="draw"><b>Upload a DISTRUCT drawparams file</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload a DISTRUCT drawparams file (optional)" aria-describedby="tip8">?</button><span role="tooltip" id="tip8" hidden>This file is identical to the drawparams file used by DISTRUCT. Please see the manual for details</span> · <a href="examples/drawparams.txt" download>Example drawparams</a>
-<small>Use the example for vertical population labels. CLUMPAK sets the input files, dimensions and individual width automatically and turns off top labels.</small>
+
 <input type="file" id="draw" name="drawparamsFile">
 <button id="clearDraw" type="button" hidden>Remove drawparams</button>
 <div style="margin-top:18px">
 <label for="colors"><b>Upload a DISTRUCT colors file</b> (optional)</label> <button type="button" class="help" aria-label="Help for Upload a DISTRUCT colors file (optional)" aria-describedby="tip9">?</button><span role="tooltip" id="tip9" hidden>This file specifies the colors to be used by DISTRUCT. Please see the manual for details</span> · <a href="examples/colors_file.txt" download>Example colors</a>
-<small>Use one cluster ID and color per line, such as <code>1 blue</code> or <code>2 color58</code>. Include every ID from 1 through the largest K. For grayscale, use shades from 0 to 1.</small>
+
 <input type="file" id="colors" name="colorsFile">
 <button id="clearColors" type="button" hidden>Remove colors</button>
 </div>
