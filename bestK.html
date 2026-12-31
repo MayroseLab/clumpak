@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLUMPAK · Best K estimation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:100%;background:#f9f9f7;color:#212529;font:20px/1.5 Helvetica,Arial,sans-serif}
+nav{display:flex;flex-wrap:wrap;background:#f8f9fa;padding:8px 5%}
+nav a{padding:8px;color:#777;text-decoration:none}
+nav a:hover,nav a[aria-current]{background:#9cb57b;color:black}
+header{text-align:center;font-size:16px;color:black;padding:14px 8px}
+h1,h2,h3{font-weight:500;line-height:1.2;color:#212529;margin:6px 0 12px}
+h1{font-size:clamp(28px,4.3vw,50px)}h2{font-size:32px}h3{font-size:28px}
+main{background:#e3cfac;padding:clamp(16px,4.5vw,50px);border-radius:6px}
+aside{font-size:18px;padding-top:16px;border-top:1px solid #afa184;margin-top:22px;overflow-wrap:anywhere}
+p{margin:0 0 14px}section{margin-top:26px;border-top:1px solid #afa184;padding-top:18px}
+figure{margin:20px 0}a,summary{color:#0645ab;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+details{margin:5px 0 18px}details p,small,footer{color:#413d36;font-size:16px}small{display:block;margin:4px 0}
+fieldset{padding:0;border:0;margin:0;min-width:0}legend,b{font-weight:650}legend{padding:0;margin-bottom:8px}
+.group{border-block:1px solid #bcae93;padding:16px 0;margin:18px 0}
+.choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 0}
+.choice label{display:flex;align-items:center;gap:9px;min-width:165px;font-weight:600;cursor:pointer}
+input[type=radio]{width:18px;height:18px;accent-color:#436536;margin:0}
+input[type=file]{display:block;font:inherit;font-size:16px;width:100%;padding:5px;border:1px solid #a99473;border-radius:6px;margin-top:9px;color:#212529;background:#fff}
+input::file-selector-button,button{font:inherit;font-weight:600;border:0;border-radius:5px;background:#faf8f2;color:#212529;padding:9px 15px;cursor:pointer}
+input::file-selector-button{margin-right:12px}button[type=submit]{background:#34522a;color:white}
+button:hover,input::file-selector-button:hover{filter:brightness(.95)}button:disabled{opacity:.6}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+#status{overflow-wrap:anywhere;font-weight:600}#status:empty{margin:0}#status.bad{color:#a12525}
+[hidden]{display:none!important}.scroll{overflow:auto;margin-top:20px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:16px}td,th{padding:8px;text-align:left;border-bottom:1px solid #bcae93}th{background:#eff5f7}
+figure{margin-top:25px}figcaption{font-weight:600}img{display:block;width:100%;height:auto}footer{margin-top:22px;text-align:center}
+#toggleOptions{margin-top:20px}#toggleOptions:before{content:"＋ ";color:#34522a}#toggleOptions[aria-expanded=true]:before{content:"− "}
+#advanced{background:#f5ecdb;border:1px solid #bcab8e;padding:18px;margin-top:12px;border-radius:7px}
+#advanced h3{margin:0 0 16px;font-size:18px}#advanced fieldset{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #bcae93}
+.methods{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}.methods label{display:flex;align-items:center;gap:7px;cursor:pointer}
+#repeatBox{margin-top:12px}input[type=number]{width:108px;padding:6px 8px;border:1px solid #93aeb3;border-radius:5px;font:inherit;color:inherit}#cost{color:#8b4712}#activeOptions{color:#34522a}
+
+button[type=submit]{background:#9cb57b;color:#101b09;border:1px solid #708b50}
+#results{background:white;padding:16px}
+.help{font:bold 15px/1 Helvetica,Arial,sans-serif;border:1px solid #776b55;background:white;color:black;border-radius:50%;width:24px;height:24px;padding:0;vertical-align:middle;cursor:help}
+.help:hover,.help:focus{background:#34482a;color:white}
+[role=tooltip]{position:fixed;z-index:10;background:#222;color:white;font:16px/1.4 Helvetica,Arial,sans-serif;width:min(330px,94vw);padding:10px 14px;border-radius:5px;box-shadow:0 3px 10px #0003;max-height:48vh;overflow:auto}
+@media(max-width:760px){body,aside{font-size:17px}nav{font-size:16px;padding:4px}nav a{padding:6px 8px}#advanced{padding:12px}.choice{gap:6px}input[type=file]{font-size:14px}}
+
+nav{background:#b1c27c;padding:0 clamp(8px,4.5vw,50px)}
+nav a{padding:6px 8px}
+nav a[aria-current]{color:#555}
+header{background:#9cb57b;padding:18px 0 12px}
+header>div{width:100%;padding:0 10px}
+h1{font-variant:small-caps;font-size:clamp(30px,4.45vw,50px);margin:0;line-height:1.2}
+main{border-radius:0 0 6px 6px}
+input[type=file]{background:transparent;border:none;padding:0;color:inherit}
+input[type=file]::file-selector-button{background:#fff;border:1px solid #999;color:#212529;font-weight:400}
+.info summary{width:fit-content}
+.info:not([open]) summary span:last-child,.info[open] summary span:first-child{display:none}
+.info p{color:inherit;font:inherit;margin-top:12px}
+@media(max-width:960px){header>div{width:100%}nav{padding:0 4px}}
+#job{overflow-wrap:anywhere}
+#job h2{font-size:clamp(22px,3vw,30px)}
+#job h3{font-size:24px}
+#state{font-style:italic;color:#305326}
+#state.bad{color:#92231c}
+#job details{margin:22px 0}
+#log{max-height:16em;overflow:auto;background:#fffaf1;padding:16px;white-space:pre-wrap;font:15px/1.55 monospace}
+#plots figure{padding:15px;background:white;border-radius:4px}
+#plots img{max-width:1100px;margin:12px 0}
+#plots a{font-size:16px}
+#job figcaption{font-size:18px}
+#job #results{background:transparent;padding:18px 0}
+#outputs{margin-bottom:24px}
+#outputs a{display:block;width:fit-content}
+#plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px}
+#stats{font-variant-numeric:tabular-nums;text-align:right}#stats td,#stats th{text-align:right}
+#stats .peak{background:#deedcd;font-weight:bold}
+#plots figure{min-width:0}#estimate{color:#34522a;font-weight:bold}
+</style>
+</head>
+<body>
+<nav aria-label="Clumpak"><a href="index.html">Main Pipeline</a>
+<a href="distruct.html">Distruct for many K’s</a>
+<a href="compareDifferentPrograms.html">Compare</a>
+<a href="#mainPipe" aria-current="page">Best K</a>
+<a href="https://clumpak.evolseq.net/clumpak/download.html" target="_blank" rel="noopener">Download</a>
+<a href="https://clumpak.evolseq.net/clumpak/help.html" target="_blank" rel="noopener">Help</a>
+<a href="https://clumpak.evolseq.net/clumpak/contact.html" target="_blank" rel="noopener">Contact &amp; Citing</a>
+<a href="https://clumpak.evolseq.net/clumpak/issues.html" target="_blank" rel="noopener">Issues</a></nav>
+<header><div>Prof. Itay Mayrose Lab - Plant Evolution, bioinformatics, &amp; comparative genomics
+<h1>Clumpak - <u>Clu</u>ster <u>M</u>arkov <u>P</u>ackager <u>A</u>cross <i><u>K</u></i></h1></div></header>
+<main id="mainPipe">
+
+
+<div id="entry"><h2>Best K estimation</h2>
+<p>Estimate the number of clusters using the Evanno ΔK method and the median-based probability method of Pritchard et al.</p>
+<details class="info"><summary><span>Show more</span><span>Show less</span></summary>
+<p>Evanno’s method measures changes in the mean log probability across consecutive K values, relative to variation between replicate runs. It excludes the first and last K. The probability method uses the median log probability at every K.</p>
+<p>Use the same dataset and the same number of runs at each K, with at least two different log probabilities per K.</p></details>
+<section><h3>Run Best K estimation</h3>
+<form id="run"><fieldset id="inputs"><legend>Input format</legend>
+<div class="choice"><label><input type="radio" name="inputtype" value="structure" checked>STRUCTURE (.zip)</label>
+<button type="button" class="help" aria-label="STRUCTURE help" aria-describedby="zipTip">?</button><span role="tooltip" id="zipTip" hidden>Include full reports with run parameters and Estimated Ln Prob of Data. Nested ZIP archives are supported.</span>
+<a download href="examples/Structure_toy_data.zip">Example ZIP</a></div>
+<div class="choice"><label><input type="radio" name="inputtype" value="lnprobbyk">Log probability table</label>
+<button type="button" class="help" aria-label="Table help" aria-describedby="tableTip">?</button><span role="tooltip" id="tableTip" hidden>Use two columns separated by whitespace, one run per line. Enter K followed by the signed log probability. Omit the header.</span>
+<a download href="examples/log_prob.txt">Original example</a> · <a download href="examples/log_prob_signed.txt">Table matching the ZIP</a></div>
+<div class="group"><label for="data"><b id="prompt">Upload STRUCTURE ZIP</b></label>
+<input id="data" type="file" accept=".zip" required><small id="hint"></small></div>
+</fieldset>
+<div class="actions"><button type="submit" id="submitFormBtn">Estimate Best K</button><button type="reset" id="reset">Reset</button></div>
+<small>Analysis runs in your browser. Your files stay on this device.</small>
+<p id="formError" role="alert"></p><a href="#results" id="resume" hidden>View results and log</a>
+</form>
+</section>
+</div>
+<div id="job" hidden>
+<h2 tabindex="-1" id="jobType">Job type: CLUMPAK - Best K estimation</h2>
+<h3>Job status: <span id="state" role="status"></span></h3>
+<p role="status" id="status"></p>
+<button type="button" id="cancel" hidden>Cancel analysis</button>
+<div id="content">
+<details id="historyLog" open><summary>Log Data</summary><pre id="log" role="log" tabindex="0"></pre></details>
+<section id="results" hidden>
+<h3>Best K estimates</h3><p id="estimate"></p>
+<div id="plots"></div>
+<h3>Statistics by K</h3>
+<div class="scroll"><table id="stats"><thead><tr><th>K</th><th>Runs</th><th>Mean Ln Prob</th><th>Sample SD</th><th>Median</th><th>L′(K)</th><th>|L″(K)|</th><th>ΔK</th><th>Pr(K = k)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>A dash indicates an undefined value. Green cells mark the highest values for each method.</small>
+<div class="actions"><a id="archive" download="best-K-results.zip">Download results ZIP</a><a id="statsLink" download="best-K.tsv">Download statistics TSV</a></div>
+</section></div><a href="#mainPipe">Back to Best K estimation</a></div>
+<aside>For support, email <a href="mailto:evolseq@tauex.tau.ac.il?subject=CLUMPAK%20support">evolseq@tauex.tau.ac.il</a> or check <a href="https://clumpak.evolseq.net/clumpak/issues.html" target="_blank" rel="noopener">Known Issues</a>.</aside>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),form=el('run');
+let worker;
+  const urls=[];
+  function objectURL(blob){
+    const url=URL.createObjectURL(blob);
+    urls.push(url);
+    return url;
+  }
+
+function sync(){
+  for(const url of urls.splice(0))URL.revokeObjectURL(url);
+  el('results').hidden=el('resume').hidden=true;
+  for(const id of ['log','status','plots','rows','formError'])el(id).replaceChildren();
+  const zip=form.elements.inputtype.value==='structure';
+  el('data').accept=zip?'.zip':'.txt,.tsv,text/plain';
+  el('prompt').textContent=zip?'Upload STRUCTURE ZIP':'Upload log probability table';
+  el('hint').textContent=zip?'Use full STRUCTURE reports for at least four consecutive K values.':'Use at least three consecutive K values. The original example uses positive values. Keep the original signs from your own reports.';
+}
+function previews(data){
+  el('estimate').textContent='Evanno K = '+data.figures[0].best+' · Pritchard K = '+data.figures[1].best;
+  el('statsLink').href=objectURL(new Blob([data.tsv],{type:'text/tab-separated-values'}));
+  for(const {svg,title,key} of data.figures){
+    const figure=document.createElement('figure'),cap=document.createElement('figcaption'),img=new Image(),a=document.createElement('a');
+    cap.textContent=img.alt=title;
+    a.href=img.src=objectURL(new Blob([svg],{type:'image/svg+xml'}));
+    a.download=key+'.svg';a.textContent='Download SVG';
+    figure.append(cap,img,a);el('plots').append(figure);
+  }
+  const peaks=data.figures.map(f=>new Set(f.best.split(', ').map(Number)));
+  for(const r of data.rows){
+    const row=el('rows').insertRow();
+    [r.k,r.n,r.mean,r.sd,r.median,r.first,r.second,r.delta,r.prob].forEach((v,i)=>{
+      const cell=row.insertCell();
+      cell.textContent=v==null?'—':i<2?v:v!==0&&Math.abs(v)<0.0001?v.toExponential(3):v.toFixed(i>=7?5:3);
+      if(i>=7&&peaks[i-7].has(r.k))cell.className='peak';
+    });
+  }
+}
+function route(){
+  const show=location.hash==='#results'&&!el('resume').hidden;
+  el('job').hidden=!show;
+  el('entry').hidden=show;
+  document.title='CLUMPAK · '+(show?'Results':'Best K estimation');
+  if(show)el('jobType').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+function logLine(message){
+  const log=el('log');
+  const follow=log.scrollTop+log.clientHeight>=log.scrollHeight-10;
+  log.append(new Date().toLocaleTimeString()+'  '+message+'\n');
+  if(follow)log.scrollTop=log.scrollHeight;
+}
+function startJob(){
+  el('resume').hidden=false;
+  el('state').textContent='Running';
+  el('state').className='';
+  el('content').prepend(el('historyLog'));
+  el('historyLog').open=true;
+  location.hash='#results';
+  route();
+  logLine('Starting analysis…');
+}
+function busy(value){
+
+  el('inputs').disabled=el('submitFormBtn').hidden=el('reset').hidden=value;
+  el('cancel').hidden=!value;
+}
+function finish(message,error=false){
+  const cancelled=message==='Analysis cancelled.';
+  el('state').textContent=error?'Failed':cancelled?'Cancelled':'Finished';
+  el('state').className=error?'bad':'';
+  logLine(message);
+  el('content').append(el('historyLog'));
+  el('historyLog').open=error;
+  if(error)el('formError').textContent=message;
+  worker?.terminate();
+  worker=null;
+  busy(false);
+  el('status').textContent=message;
+  el('status').className=error?'bad':'';
+}
+
+form.onchange=e=>{if(e.target.name==='inputtype')el('data').value='';sync()};
+form.onreset=()=>queueMicrotask(sync);
+el('cancel').onclick=()=>finish('Analysis cancelled.');
+form.onsubmit=e=>{
+  e.preventDefault();
+  if(worker)return;
+  const request={format:form.elements.inputtype.value,file:el('data').files[0]};
+  sync();startJob();busy(true);
+  try{
+    worker=new Worker('best-k-worker.js');
+    worker.onerror=e=>finish(e.message||'Could not load the pipeline. Check the site files and open the page over HTTPS.',true);
+    worker.onmessage=({data})=>{
+      if(data.error)return finish(data.error,true);
+      if(data.progress){logLine(data.progress);el('status').textContent=data.progress;return}
+      el('archive').href=objectURL(data.blob);
+      try{previews(data)}catch(err){return finish(err.message,true)}
+      el('results').hidden=false;
+      finish((data.warning?data.warning+" ":"")+(data.figures?.some(f=>f.error)?'Analysis complete. Some plots are unavailable. See details below.':'Analysis complete. Your results are ready below.'));
+    };
+    worker.postMessage(request);
+  }catch(error){finish(error.message,true)}
+};
+sync();
+route();
+</script>
+<script>
+(()=>{
+ let active, timer;
+ function close(){clearTimeout(timer);if(active)active.nextElementSibling.hidden=true;active=null}
+ function show(b){
+   close();active=b;
+   const t=b.nextElementSibling,r=b.getBoundingClientRect();
+   t.hidden=false;
+   t.style.left=Math.max(6,Math.min(innerWidth-t.offsetWidth-12,r.left-t.offsetWidth/2+12))+'px';
+   t.style.top=(r.bottom+t.offsetHeight+6<innerHeight?r.bottom+4:Math.max(4,r.top-t.offsetHeight-4))+'px';
+ }
+ for(const b of document.querySelectorAll('.help')){
+   const t=b.nextElementSibling;
+   b.onmouseenter=b.onfocus=b.onclick=()=>show(b);
+   b.onblur=close;
+   b.onmouseleave=t.onmouseleave=()=>{if(active===b)timer=setTimeout(close,200)};
+   t.onmouseenter=()=>clearTimeout(timer);
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('pointerdown',e=>{if(active&&e.target!==active&&e.target!==active.nextElementSibling)close()});
+ window.addEventListener('scroll',close);
+ window.addEventListener('resize',close);
+})();
+</script>
+</body>
+</html>
